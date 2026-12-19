@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Pamantala</title><meta name="description" content="This page doesn't exist."><link rel="canonical" href="https://stilsi-dev.github.io/pamantala-site/404/"><link rel="icon" href="/pamantala-site/favicon.svg" type="image/svg+xml"><meta name="color-scheme" content="light"><link rel="stylesheet" href="/pamantala-site/_astro/Base.CvnpitZo.css"><style>.court-band[data-astro-cid-tizjvabh]{background:var(--floor);color:#fff;padding-block:1.5rem 2rem}.court-band[data-astro-cid-tizjvabh] a{color:#fff}.court-band[data-astro-cid-tizjvabh] h1{margin-bottom:.25rem}.court-band[data-astro-cid-tizjvabh] .lede,.court-band[data-astro-cid-tizjvabh] p{color:#fff;max-width:var(--measure);margin-bottom:0}.court-band[data-astro-cid-tizjvabh] .crumbs{margin:0 0 .5rem}.court-band[data-astro-cid-tizjvabh] .toc{border-top:2px solid var(--court-line);flex-wrap:wrap;gap:.25rem 1.25rem;max-width:none;margin-top:1.25rem;padding-top:1rem;font-weight:600;display:flex}.court-band[data-astro-cid-tizjvabh] .toc a{min-height:24px;padding-block:.15rem;display:inline-block}
+</style></head><body data-astro-cid-hkbrpulz><a class="skip" href="#main" data-astro-cid-hkbrpulz>Skip to content</a><header class="site-head on-blue" data-astro-cid-hkbrpulz><div class="wrap bar" data-astro-cid-hkbrpulz><a class="mark" href="/pamantala-site/" data-astro-cid-hkbrpulz>Pamantala<span class="sr" data-astro-cid-hkbrpulz>, home</span></a><form class="find" role="search" action="/pamantala-site/search/" method="get" data-astro-cid-hkbrpulz><label class="sr" for="site-q" data-astro-cid-hkbrpulz>Search the archive</label><input id="site-q" name="q" type="search" placeholder="Player, Team or School" autocomplete="off" data-astro-cid-hkbrpulz><button type="submit" data-astro-cid-hkbrpulz>Search</button></form><nav aria-label="Site" data-astro-cid-hkbrpulz><a href="/pamantala-site/volleyball/leaders/" data-astro-cid-hkbrpulz>Leaders</a><a href="/pamantala-site/schools/" data-astro-cid-hkbrpulz>Schools</a><a href="/pamantala-site/volleyball/points/" data-astro-cid-hkbrpulz>Where points come from</a><a href="/pamantala-site/issues/" data-astro-cid-hkbrpulz>Data Issues</a><a href="/pamantala-site/downloads/" data-astro-cid-hkbrpulz>Downloads</a><a href="/pamantala-site/about/" data-astro-cid-hkbrpulz>How it works</a></nav></div><div class="boundary" aria-hidden="true" data-astro-cid-hkbrpulz></div></header><main id="main" data-pagefind-body data-astro-cid-hkbrpulz><section class="court-band on-blue" aria-labelledby="nf-title" data-astro-cid-tizjvabh><div class="wrap" data-astro-cid-tizjvabh><h1 id="nf-title">Page not found</h1></div></section><div class="wrap page" data-astro-cid-hkbrpulz><p>There's no page at this address. Start from the <a href="/pamantala-site/">home page</a>, or find a player, Team or School with the <a href="/pamantala-site/search/">search</a>.</p></div></main><footer class="site-foot on-blue" data-astro-cid-hkbrpulz><div class="wrap" data-astro-cid-hkbrpulz><p data-astro-cid-hkbrpulz>Pamantala is an unofficial, independent archive. It is not affiliated with or endorsed by the UAAP, its member schools or Livestats.</p><p data-astro-cid-hkbrpulz>Statistics come from <a href="https://uaapvolleyball.livestats.ph/" data-astro-cid-hkbrpulz>uaapvolleyball.livestats.ph</a>, stored as dated Snapshots; results and awards the source lacks are cited where they appear.</p><p class="as-of" data-astro-cid-hkbrpulz>Data as of Dec 13, 2026, 08:29 PM GMT+8 (newest Snapshot). Site built Dec 20, 2026, 02:27 AM GMT+8. <a href="/pamantala-site/status/" data-astro-cid-hkbrpulz>Pipeline status</a>. <a href="/pamantala-site/built/" data-astro-cid-hkbrpulz>How it's built</a>.</p></div></footer><script>
+      // A table wider than the screen scrolls sideways: let keyboard users reach and scroll it,
+      // and name it after its caption or the heading of its section.
+      const label = (box) => {
+        const cap = box.querySelector('caption');
+        if (cap) return cap.textContent.trim();
+        const sec = box.closest('section, article, div.sheet');
+        const h = sec && sec.querySelector('h1, h2, h3');
+        return h ? h.textContent.trim() : 'Table';
+      };
+      const mark = () => {
+        for (const box of document.querySelectorAll('.table-scroll, .sets-scroll')) {
+          if (box.scrollWidth > box.clientWidth + 1) {
+            box.setAttribute('tabindex', '0');
+            box.setAttribute('role', 'region');
+            box.setAttribute('aria-label', `${label(box)} (scrolls sideways)`);
+          } else {
+            box.removeAttribute('tabindex');
+            box.removeAttribute('role');
+            box.removeAttribute('aria-label');
+          }
+        }
+      };
+      mark();
+      addEventListener('resize', mark);
+    </script></body></html>
