@@ -1,0 +1,312 @@
+table,column,type,description
+match_result,tournament,VARCHAR,"The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+match_result,match_id,INTEGER,"The Match's ID on the source page. IDs are numbered per Tournament: key a Match on (tournament, match_id)."
+match_result,match_date,DATE,The Match date (Manila time).
+match_result,team_a,VARCHAR,"First Team as recorded (home on the source page, or the cited result's order)."
+match_result,team_b,VARCHAR,Second Team.
+match_result,sets_a,BIGINT,Sets won by team_a.
+match_result,sets_b,BIGINT,Sets won by team_b.
+match_result,set_scores,INTEGER[][],"Each set's points as [team_a, team_b], in order."
+match_result,result_source,VARCHAR,snapshot (read from the source page) or curated (a cited result).
+match_result,evidence_url,VARCHAR,"The page the result comes from: the source page, or the first citation."
+match_result,winner_code,VARCHAR,The winning Team's code.
+match_result,loser_code,VARCHAR,The losing Team's code.
+match_result,stage,VARCHAR,"elimination_round, seeding_playoff, semifinals or finals."
+match_result,series_id,VARCHAR,"The postseason Series this Match belongs to, e.g. SEED2 (Seeding Playoff), SF1, SL1 (stepladder) or F. Null in the Elimination Round."
+match_result,stage_note,VARCHAR,"A cited note on the Match's Stage, e.g. which seed a Seeding Playoff decided."
+match_result,points_a,BIGINT,team_a's points over every set (sum of set_scores).
+match_result,points_b,BIGINT,team_b's points over every set.
+set_score,tournament,VARCHAR,"The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+set_score,match_id,INTEGER,"The Match's ID on the source page. IDs are numbered per Tournament: key a Match on (tournament, match_id)."
+set_score,set_number,INTEGER,"The set, 1 to 5."
+set_score,home_points,INTEGER,The home Team's points in the set.
+set_score,away_points,INTEGER,The away Team's points in the set.
+set_score,set_winner,VARCHAR,home or away.
+set_score,snapshot_id,VARCHAR,The stored Snapshot (a dated copy of the source page) this row was read from.
+box_score_row,snapshot_id,VARCHAR,The stored Snapshot (a dated copy of the source page) this row was read from.
+box_score_row,match_id,INTEGER,"The Match's ID on the source page. IDs are numbered per Tournament: key a Match on (tournament, match_id)."
+box_score_row,box_index,INTEGER,Which box score on the page the row is in (0 first).
+box_score_row,team_code,VARCHAR,"The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+box_score_row,team_name,VARCHAR,The Team's name as the box score prints it.
+box_score_row,row_number,INTEGER,The row's position in its box score.
+box_score_row,jersey_raw,VARCHAR,The jersey cell as printed.
+box_score_row,name_raw,VARCHAR,The player name cell as printed.
+box_score_row,name,VARCHAR,"The printed name, tidied (spacing only)."
+box_score_row,attack_raw,VARCHAR,"The Attack cell exactly as printed, ""successes / attempts""."
+box_score_row,attack_successes,INTEGER,Attack Successes (points won).
+box_score_row,attack_attempts,INTEGER,Attack Attempts.
+box_score_row,block_raw,VARCHAR,"The Block cell exactly as printed, ""successes / attempts""."
+box_score_row,block_successes,INTEGER,Block Successes (points won).
+box_score_row,block_attempts,INTEGER,Block Attempts.
+box_score_row,serve_raw,VARCHAR,"The Serve cell exactly as printed, ""successes / attempts""."
+box_score_row,serve_successes,INTEGER,Serve Successes (points won).
+box_score_row,serve_attempts,INTEGER,Serve Attempts.
+box_score_row,dig_raw,VARCHAR,"The Dig cell exactly as printed, ""successes / attempts""."
+box_score_row,dig_successes,INTEGER,Dig Successes (actions rated excellent).
+box_score_row,dig_attempts,INTEGER,Dig Attempts.
+box_score_row,receive_raw,VARCHAR,"The Reception cell exactly as printed, ""successes / attempts""."
+box_score_row,receive_successes,INTEGER,Reception Successes (actions rated excellent).
+box_score_row,receive_attempts,INTEGER,Reception Attempts.
+box_score_row,set_raw,VARCHAR,"The Set cell exactly as printed, ""successes / attempts""."
+box_score_row,set_successes,INTEGER,Set Successes (actions rated excellent).
+box_score_row,set_attempts,INTEGER,Set Attempts.
+box_score_row,tournament,VARCHAR,"The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+box_score_row,side,VARCHAR,"home or away, as the source page places the Team."
+box_score_row,copies_printed,BIGINT,How many times this exact row appears in the box score. Repeats are counted once only where that makes the TEAM row exact.
+point_source,tournament,VARCHAR,"The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+point_source,season,INTEGER,"The UAAP Season number, e.g. 88."
+point_source,division,VARCHAR,Men or Women.
+point_source,match_id,INTEGER,"The Match's ID on the source page. IDs are numbered per Tournament: key a Match on (tournament, match_id)."
+point_source,team_code,VARCHAR,"The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+point_source,side,VARCHAR,"home or away, as the source page places the Team."
+point_source,sets,INTEGER,Sets played in the Match.
+point_source,points_won,INTEGER,"The Team's points over every set, from the set scores."
+point_source,attack,INTEGER,Attack Successes (kills) credited by the box score.
+point_source,block,INTEGER,Block Successes (block points).
+point_source,serve,INTEGER,Serve Successes (aces).
+point_source,other,INTEGER,"Other points: points_won - attack - block - serve. Won without a recorded Attack, Block or Serve Success; mostly opponent errors, which the source does not record."
+standings,tournament,VARCHAR,"The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+standings,team_code,VARCHAR,"The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+standings,played,BIGINT,Elimination Round Matches played.
+standings,wins,BIGINT,Elimination Round wins.
+standings,losses,BIGINT,Elimination Round losses.
+standings,match_points,BIGINT,"3 for a 3-0 or 3-1 win, 2 for a 3-2 win, 1 for a 2-3 loss, 0 otherwise."
+standings,sets_won,BIGINT,Sets won.
+standings,sets_lost,BIGINT,Sets lost.
+standings,points_won,BIGINT,Points won. Null unless points_complete (some result has no set scores).
+standings,points_lost,BIGINT,Points lost. Null unless points_complete.
+standings,points_complete,BOOLEAN,"True when every result has set scores, so the points columns are complete."
+standings,sets_ratio,DOUBLE,"sets_won / sets_lost, to 3 decimal places."
+standings,points_ratio,DOUBLE,"points_won / points_lost, to 3 decimal places. Null unless points_complete (the ranking still compares the points of the results that have set scores)."
+standings,rank,BIGINT,"Standing: wins, then a Seeding Playoff between tied Teams, match points, sets ratio, points ratio; team_code last, only so a tie that nothing breaks yet still sorts the same way every time."
+standings,seeding_playoff_wins,BIGINT,Seeding Playoff Matches won (one-off Matches after the Elimination Round that break a tie for a seed).
+standings,ahead_of,VARCHAR,"The Team ranked just below, when it has the same wins. Null when the next Team has fewer wins."
+standings,ahead_by,VARCHAR,"The first ranking rule that puts this Team above ahead_of: seeding_playoff (more Seeding Playoff wins), match_points, sets_ratio or points_ratio. level when nothing separates them yet (only while a Tournament is in progress)."
+standings,ahead_by_match_id,INTEGER,"The Seeding Playoff Match this Team won against ahead_of, when ahead_by is seeding_playoff and they met."
+standings,advanced,BOOLEAN,True when the cited postseason puts this Team in the Semifinals (in a Series or with a bye).
+standings,advantage,VARCHAR,"From the cited Series and byes: twice_to_beat (needs 1 win where its Final Four opponent needs 2), bye_to_finals (Stepladder: straight to the Finals) or enters_round_2 (Stepladder: plays only round 2). Null otherwise."
+standings,finished,VARCHAR,"Once the Tournament has a Champion: champion, runner_up, third_place (only where cited), else the furthest postseason Stage played: stepladder_round_2, stepladder_round_1, semifinals or seeding_playoff; elimination_round when it did not advance. Null while the Tournament is in progress."
+standings,matches_left,BIGINT,"While the Tournament is in progress: 2 x (Teams - 1) - played, the Elimination Round Matches not yet counted (a quarantined Match counts as not yet played). Null once there is a Champion."
+standings,last_5,VARCHAR,"While the Tournament is in progress, the results of its latest 5 counted Elimination Round Matches, newest first, as W or L. Null once there is a Champion."
+standings,last_5_match_ids,INTEGER[],"The Matches behind last_5, in the same order (null for a result counted from a cited report with no Match ID)."
+standings,clinched,VARCHAR,"While the Tournament is in progress: top_2 or semifinals (a top-4 place) when, even losing every remaining Match, at most 1 (top_2) or 3 (semifinals) other Teams can reach its wins (max wins = wins + matches_left). A possible tie never counts as clinched. Null otherwise."
+standings,eliminated,BOOLEAN,"While the Tournament is in progress: true when, even winning every remaining Match, 4 other Teams already have more wins than it could reach (wins + matches_left). A possible tie never counts as eliminated. Null once there is a Champion."
+team,tournament,VARCHAR,"The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+team,season,INTEGER,"The UAAP Season number, e.g. 88."
+team,division,VARCHAR,Men or Women.
+team,team_code,VARCHAR,"The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+team,rank,BIGINT,Elimination Round standing. Null for a Team with no Elimination Round result.
+team,played,BIGINT,Elimination Round Matches played.
+team,wins,BIGINT,Elimination Round wins.
+team,losses,BIGINT,Elimination Round losses.
+team,match_points,BIGINT,Elimination Round match points.
+team,sets_won,BIGINT,Elimination Round sets won.
+team,sets_lost,BIGINT,Elimination Round sets lost.
+team,finish,VARCHAR,"champion, finals, semifinals or elimination_round: the last Stage reached. Null until the Tournament has a Champion."
+series,tournament,VARCHAR,"The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+series,series_id,VARCHAR,"The postseason Series this Match belongs to, e.g. SEED2 (Seeding Playoff), SF1, SL1 (stepladder) or F. Null in the Elimination Round."
+series,stage,VARCHAR,"elimination_round, seeding_playoff, semifinals or finals."
+series,team_code,VARCHAR,"The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+series,wins_needed,INTEGER,"Wins this Team needs to take the Series (1, or 2 when it must win twice)."
+series,wins,BIGINT,Series wins so far.
+series,won_series,BOOLEAN,True once this Team has reached its wins_needed.
+series,series_decided,BOOLEAN,True once either Team has reached its number.
+champion,tournament,VARCHAR,"The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+champion,champion_code,VARCHAR,The Champion's Team code.
+champion,wins,BIGINT,Finals wins.
+champion,wins_needed,INTEGER,Finals wins needed.
+final_placing,tournament,VARCHAR,"The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+final_placing,place,INTEGER,"1 for the Champion, 2 for the Runner-up, 3 for a cited Third Place."
+final_placing,team_code,VARCHAR,The placed Team's code.
+final_placing,basis,VARCHAR,"finals: worked out from the ended Finals Series; cited: recorded from the citations (never worked out, since there is no third-place Match)."
+final_placing,citations,"STRUCT(url VARCHAR, checked VARCHAR, supports VARCHAR)[]","The sources for a cited Third Place (URL, date checked, what each shows); empty for places from the Finals."
+appearance,tournament,VARCHAR,"The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+appearance,season,INTEGER,"The UAAP Season number, e.g. 88."
+appearance,division,VARCHAR,Men or Women.
+appearance,match_id,INTEGER,"The Match's ID on the source page. IDs are numbered per Tournament: key a Match on (tournament, match_id)."
+appearance,match_date,DATE,The Match date (Manila time).
+appearance,stage,VARCHAR,"elimination_round, seeding_playoff, semifinals or finals."
+appearance,team_code,VARCHAR,"The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+appearance,jersey,INTEGER,The jersey number.
+appearance,roster_entry_id,VARCHAR,The Roster Entry: tournament / team_code / jersey.
+appearance,printed_name,VARCHAR,The name printed on this row.
+appearance,attack_successes,INTEGER,Attack Successes (points won).
+appearance,attack_attempts,INTEGER,Attack Attempts.
+appearance,block_successes,INTEGER,Block Successes (points won).
+appearance,block_attempts,INTEGER,Block Attempts.
+appearance,serve_successes,INTEGER,Serve Successes (points won).
+appearance,serve_attempts,INTEGER,Serve Attempts.
+appearance,dig_successes,INTEGER,Dig Successes (actions rated excellent).
+appearance,dig_attempts,INTEGER,Dig Attempts.
+appearance,receive_successes,INTEGER,Reception Successes (actions rated excellent).
+appearance,receive_attempts,INTEGER,Reception Attempts.
+appearance,set_successes,INTEGER,Set Successes (actions rated excellent).
+appearance,set_attempts,INTEGER,Set Attempts.
+appearance,points,INTEGER,Attack + Block + Serve Successes in this Match.
+appearance,team_sets,BIGINT,Sets played in this Match.
+appearance,snapshot_id,VARCHAR,The stored Snapshot (a dated copy of the source page) this row was read from.
+roster_entry,roster_entry_id,VARCHAR,The Roster Entry: tournament / team_code / jersey.
+roster_entry,tournament,VARCHAR,"The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+roster_entry,season,INTEGER,"The UAAP Season number, e.g. 88."
+roster_entry,division,VARCHAR,Men or Women.
+roster_entry,team_code,VARCHAR,"The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+roster_entry,jersey,INTEGER,The jersey number.
+roster_entry,appearances,BIGINT,Appearances in every Stage.
+roster_entry,elimination_appearances,BIGINT,Appearances in the Elimination Round.
+roster_entry,display_name,VARCHAR,"The Roster Entry's name: the spelling a cited name ruling picks if there is one, else the fullest form the source printed of the name it printed most often for its jersey, ignoring Suspect Names. A fuller form has the same surname and keeps every given name, as a word, the start of one or initials. Always a name the source printed. Null if every printed name is suspect."
+roster_entry,names_printed,"STRUCT(""name"" VARCHAR, ""rows"" BIGINT, suspect BOOLEAN)[]","Every name printed for this jersey: name, rows printed, and whether it is a Suspect Name."
+roster_entry,name_citations,"STRUCT(url VARCHAR, checked VARCHAR, supports VARCHAR)[]","The citations of the name ruling that picked display_name (url, date checked, what it supports); null when no ruling applies."
+roster_entry,position,VARCHAR,"The position a cited Team line-up lists for this Team and jersey: OH (Outside Hitter), OP (Opposite), MB (Middle Blocker), S (Setter) or L (Libero); two joined by / when it lists two. Null when the line-up gives none of these codes. Not from the source, which prints no positions. Null when no line-up is cited."
+roster_entry,is_captain,BOOLEAN,True when a cited Team line-up marks this Team and jersey as captain.
+roster_entry,position_citations,"STRUCT(url VARCHAR, checked VARCHAR, supports VARCHAR)[]","The citations of the Team line-up that gave position and is_captain (url, date checked, what it supports); null when none is cited."
+player_tournament,scope,VARCHAR,elimination_round (Elimination Round Matches only) or tournament (every Stage).
+player_tournament,tournament,VARCHAR,"The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+player_tournament,season,INTEGER,"The UAAP Season number, e.g. 88."
+player_tournament,division,VARCHAR,Men or Women.
+player_tournament,team_code,VARCHAR,"The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+player_tournament,roster_entry_id,VARCHAR,The Roster Entry: tournament / team_code / jersey.
+player_tournament,jersey,INTEGER,The jersey number.
+player_tournament,display_name,VARCHAR,"The Roster Entry's name: the spelling a cited name ruling picks if there is one, else the fullest form the source printed of the name it printed most often for its jersey, ignoring Suspect Names. A fuller form has the same surname and keeps every given name, as a word, the start of one or initials. Always a name the source printed. Null if every printed name is suspect."
+player_tournament,team_matches,BIGINT,"The Team's counted Matches within the scope, with or without a box score."
+player_tournament,team_box_scores,BIGINT,The Team's Matches with a published box score within the scope. A total covers only these (Box Score Coverage).
+player_tournament,appearances,BIGINT,"Matches in which the Roster Entry made an Appearance (a box score row with at least one recorded action), within the scope."
+player_tournament,team_sets,BIGINT,Sets the Team played in the Matches where the Roster Entry made an Appearance: the Per Team Set denominator.
+player_tournament,points,BIGINT,"Attack + Block + Serve Successes (kills, block points and aces)."
+player_tournament,attack_successes,BIGINT,Attack Successes (points won).
+player_tournament,attack_attempts,BIGINT,Attack Attempts.
+player_tournament,block_successes,BIGINT,Block Successes (points won).
+player_tournament,block_attempts,BIGINT,Block Attempts.
+player_tournament,serve_successes,BIGINT,Serve Successes (points won).
+player_tournament,serve_attempts,BIGINT,Serve Attempts.
+player_tournament,dig_successes,BIGINT,Dig Successes (actions rated excellent).
+player_tournament,dig_attempts,BIGINT,Dig Attempts.
+player_tournament,receive_successes,BIGINT,Reception Successes (actions rated excellent).
+player_tournament,receive_attempts,BIGINT,Reception Attempts.
+player_tournament,set_successes,BIGINT,Set Successes (actions rated excellent).
+player_tournament,set_attempts,BIGINT,Set Attempts.
+player_tournament,qualified_appearances,BOOLEAN,True when appearances is at least half of team_matches (the first half of Qualified).
+leader,scope,VARCHAR,elimination_round (Elimination Round Matches only) or tournament (every Stage).
+leader,tournament,VARCHAR,"The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+leader,season,INTEGER,"The UAAP Season number, e.g. 88."
+leader,division,VARCHAR,Men or Women.
+leader,team_code,VARCHAR,"The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+leader,roster_entry_id,VARCHAR,The Roster Entry: tournament / team_code / jersey.
+leader,jersey,INTEGER,The jersey number.
+leader,display_name,VARCHAR,"The Roster Entry's name: the spelling a cited name ruling picks if there is one, else the fullest form the source printed of the name it printed most often for its jersey, ignoring Suspect Names. A fuller form has the same surname and keeps every given name, as a word, the start of one or initials. Always a name the source printed. Null if every printed name is suspect."
+leader,appearances,BIGINT,"Matches in which the Roster Entry made an Appearance (a box score row with at least one recorded action), within the scope."
+leader,team_sets,BIGINT,Sets the Team played in the Matches where the Roster Entry made an Appearance: the Per Team Set denominator.
+leader,team_matches,BIGINT,"The Team's counted Matches within the scope, with or without a box score."
+leader,team_box_scores,BIGINT,The Team's Matches with a published box score within the scope. A total covers only these (Box Score Coverage).
+leader,attempts,BIGINT,"The Skill's Attempts over the same Appearances: the denominator of Success % (value / attempts x 100 for a total). Null for points, which have no Attempts."
+leader,category,VARCHAR,"points, or a Skill: attack, block, serve, dig, receive, set."
+leader,kind,VARCHAR,"total, success_pct (Successes / Attempts x 100) or per_team_set (total / team_sets)."
+leader,value,DOUBLE,The total or rate.
+leader,qualified,BOOLEAN,"Ranked on this rate: appearances in at least half the Team's Matches and, for success_pct, at least 2 Attempts per Team Set. Totals are always qualified."
+leader,rank,BIGINT,"Rank among the qualified, ties sharing a rank. Null when not qualified."
+career_leader,division,VARCHAR,Men or Women.
+career_leader,person,VARCHAR,The Person (where a person's review confirmed the link) or else the Roster Entry the row totals.
+career_leader,person_name,VARCHAR,The Person's or Roster Entry's name.
+career_leader,is_linked,BOOLEAN,True when the row adds up Roster Entries confirmed as one Person.
+career_leader,roster_entries,BIGINT,Roster Entries in the row.
+career_leader,roster_entry_id,VARCHAR,One of the row's Roster Entries.
+career_leader,first_season,INTEGER,First Season in the row.
+career_leader,last_season,INTEGER,Last Season in the row.
+career_leader,team_codes,VARCHAR,"The Teams' codes, joined with commas."
+career_leader,appearances,BIGINT,"Matches in which the Roster Entry made an Appearance (a box score row with at least one recorded action), within the scope."
+career_leader,team_matches,BIGINT,"The Team's counted Matches within the scope, with or without a box score."
+career_leader,team_box_scores,BIGINT,The Team's Matches with a published box score within the scope. A total covers only these (Box Score Coverage).
+career_leader,category,VARCHAR,"points, or a Skill."
+career_leader,value,BIGINT,Elimination Round total.
+career_leader,attempts,BIGINT,"The Skill's Elimination Round Attempts over the same Roster Entries: Success % is value / attempts x 100. Null for points, which have no Attempts."
+career_leader,rank,BIGINT,"Rank in the Division and category, ties sharing a rank."
+match_record,category,VARCHAR,"points, or a Skill."
+match_record,value,INTEGER,The total in that one Match.
+match_record,attempts,BIGINT,"The Skill's Attempts in that one Match: Success % is value / attempts x 100. Null for points, which have no Attempts."
+match_record,division,VARCHAR,Men or Women.
+match_record,season,INTEGER,"The UAAP Season number, e.g. 88."
+match_record,tournament,VARCHAR,"The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+match_record,match_id,INTEGER,"The Match's ID on the source page. IDs are numbered per Tournament: key a Match on (tournament, match_id)."
+match_record,match_date,DATE,The Match date (Manila time).
+match_record,stage,VARCHAR,"elimination_round, seeding_playoff, semifinals or finals."
+match_record,team_code,VARCHAR,"The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+match_record,roster_entry_id,VARCHAR,The Roster Entry: tournament / team_code / jersey.
+match_record,display_name,VARCHAR,"The Roster Entry's name: the spelling a cited name ruling picks if there is one, else the fullest form the source printed of the name it printed most often for its jersey, ignoring Suspect Names. A fuller form has the same surname and keeps every given name, as a word, the start of one or initials. Always a name the source printed. Null if every printed name is suspect."
+match_record,snapshot_id,VARCHAR,The stored Snapshot (a dated copy of the source page) this row was read from.
+match_record,rank_in_division,BIGINT,"Rank among every Appearance in the Division, all Seasons on record."
+match_record,rank_in_program,BIGINT,Rank within the Program (the School in the Division).
+head_to_head,division,VARCHAR,Men or Women.
+head_to_head,program,VARCHAR,The Program's School code (with division).
+head_to_head,opponent,VARCHAR,The opponent's School code.
+head_to_head,matches,BIGINT,Meetings.
+head_to_head,wins,BIGINT,Wins by program.
+head_to_head,losses,BIGINT,Losses by program.
+head_to_head,postseason_wins,BIGINT,Wins outside the Elimination Round.
+head_to_head,postseason_losses,BIGINT,Losses outside the Elimination Round.
+head_to_head,last_meeting,DATE,Date of the latest meeting.
+head_to_head,last_winner,VARCHAR,Winner of the latest meeting.
+reported_race,tournament,VARCHAR,"The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+reported_race,award,VARCHAR,"The award the race is for: Most Valuable Player, Rookie of the Year, Best Outside Spiker, Best Opposite Spiker, Best Middle Blocker, Best Setter or Best Libero."
+reported_race,stage,VARCHAR,"When the report was written: after_round_1, after_elimination_round, or final (the awards)."
+reported_race,place,INTEGER,"The row's order in the report, from 1. The report's order, not a rank this project computed."
+reported_race,name,VARCHAR,The name as the report prints it.
+reported_race,team_code,VARCHAR,"The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+reported_race,jersey,INTEGER,The jersey a person entered after checking the Team's roster. Null when no jersey is sure; names are never matched.
+reported_race,roster_entry_id,VARCHAR,The Roster Entry: tournament / team_code / jersey. Null when no jersey was entered.
+reported_race,value,VARCHAR,"The figure exactly as the report prints it, as text so every printed decimal is kept."
+reported_race,unit,VARCHAR,"The unit as the report prints it: SP (Statistical Points), RP (Ranking Points) or positional points. Null when the report prints the number alone."
+reported_race,citations,"STRUCT(url VARCHAR, checked VARCHAR, supports VARCHAR)[]","The cited report: url, the date it was checked, and the sentence that prints the figure, with outlet and date."
+reported_race,other_reports,"STRUCT(url VARCHAR, checked VARCHAR, supports VARCHAR)[]","Other reports that print a different figure for the same player: url, date checked, and their sentence. Shown, never used."
+media_check,tournament,VARCHAR,"The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+media_check,scope,VARCHAR,elimination_round (Elimination Round Matches only) or tournament (every Stage).
+media_check,team_code,VARCHAR,"The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+media_check,jersey,INTEGER,The jersey number.
+media_check,roster_entry_id,VARCHAR,The Roster Entry: tournament / team_code / jersey.
+media_check,media_name,VARCHAR,The name as the media report prints it.
+media_check,display_name,VARCHAR,"The Roster Entry's name: the spelling a cited name ruling picks if there is one, else the fullest form the source printed of the name it printed most often for its jersey, ignoring Suspect Names. A fuller form has the same surname and keeps every given name, as a word, the start of one or initials. Always a name the source printed. Null if every printed name is suspect."
+media_check,measure,VARCHAR,"What is compared: points, or a Skill's Successes."
+media_check,media_value,INTEGER,The cited media total.
+media_check,our_value,BIGINT,Our Elimination Round total from Livestats box scores.
+media_check,difference,BIGINT,our_value - media_value.
+media_check,appearances,BIGINT,"Matches in which the Roster Entry made an Appearance (a box score row with at least one recorded action), within the scope."
+media_check,team_box_scores,BIGINT,The Team's Matches with a published box score within the scope. A total covers only these (Box Score Coverage).
+media_check,team_matches,BIGINT,"The Team's counted Matches within the scope, with or without a box score."
+media_check,finding,VARCHAR,"agrees, our total is missing Box Scores, or the sources disagree."
+media_check,citations,"STRUCT(url VARCHAR, checked VARCHAR, supports VARCHAR)[]","The cited sources: url, the date it was checked, and what it supports."
+data_issue,issue_id,VARCHAR,"A stable ID: a hash of tournament, match, team, jersey and check."
+data_issue,severity,VARCHAR,"quarantine_match, quarantine_box_score or warn."
+data_issue,check_name,VARCHAR,"The check that failed, e.g. team_row_mismatch or source_still_live."
+data_issue,tournament,VARCHAR,"The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+data_issue,season,INTEGER,"The UAAP Season number, e.g. 88."
+data_issue,division,VARCHAR,Men or Women.
+data_issue,match_id,INTEGER,"The Match's ID on the source page. IDs are numbered per Tournament: key a Match on (tournament, match_id)."
+data_issue,team_code,VARCHAR,"The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+data_issue,jersey,INTEGER,The jersey number.
+data_issue,detail,VARCHAR,"What the check found, in words."
+data_issue,snapshot_id,VARCHAR,The stored Snapshot (a dated copy of the source page) this row was read from.
+data_issue,source_url,VARCHAR,The source page the Snapshot copies.
+data_issue,snapshot_fetched_at,TIMESTAMP WITH TIME ZONE,When the Snapshot was fetched.
+correction,tournament,VARCHAR,"The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+correction,match_id,INTEGER,"The Match's ID on the source page. IDs are numbered per Tournament: key a Match on (tournament, match_id)."
+correction,older_snapshot_id,VARCHAR,The earlier Snapshot of the page.
+correction,older_fetched_at,TIMESTAMP WITH TIME ZONE,When the earlier Snapshot was fetched.
+correction,newer_snapshot_id,VARCHAR,"The later Snapshot, which the archive uses."
+correction,newer_fetched_at,TIMESTAMP WITH TIME ZONE,When the later Snapshot was fetched.
+correction,source_url,VARCHAR,The source page the Snapshot copies.
+correction,fact,VARCHAR,"status, competition, scheduled, sets_won, set_score or box_score."
+correction,fact_key,VARCHAR,"Which one, e.g. NUI set 3 or ADU #1 Nitura attack. Empty for page-wide facts."
+correction,old_value,VARCHAR,The value as printed in the earlier Snapshot.
+correction,new_value,VARCHAR,The value as printed in the later Snapshot.
+official_sheet_check,tournament,VARCHAR,"The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+official_sheet_check,match_id,INTEGER,"The Match's ID on the source page. IDs are numbered per Tournament: key a Match on (tournament, match_id)."
+official_sheet_check,team_code,VARCHAR,"The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+official_sheet_check,skill,VARCHAR,"attack, block, serve, dig, receive or set."
+official_sheet_check,sheet_successes,INTEGER,"Successes on the Official Stat Sheet, typed by a person from the stored copy."
+official_sheet_check,sheet_attempts,INTEGER,Attempts on the Official Stat Sheet.
+official_sheet_check,our_successes,INTEGER,Successes on our TEAM row (newest Snapshot).
+official_sheet_check,our_attempts,INTEGER,Attempts on our TEAM row.
+official_sheet_check,snapshot_id,VARCHAR,The stored Snapshot (a dated copy of the source page) this row was read from.
+official_sheet_check,agrees,BOOLEAN,True when both match. Null when we have no TEAM row.
+official_sheet_check,sha256,VARCHAR,The stored sheet copy's SHA-256.
+official_sheet_check,sheet_url,VARCHAR,The public post the sheet was saved from.
+official_sheet_check,sheet_captured,DATE,When the copy was saved.
+official_sheet_check,citations,"STRUCT(url VARCHAR, checked VARCHAR, supports VARCHAR)[]","The cited sources: url, the date it was checked, and what it supports."

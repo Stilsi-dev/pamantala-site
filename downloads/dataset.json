@@ -1,0 +1,1813 @@
+{
+ "schema_version": 1,
+ "as_of": "2026-12-13T12:29:23+00:00",
+ "tables": [
+  {
+   "name": "match_result",
+   "row": "One counted Match result (from a Snapshot or a cited report).",
+   "about": "Every counted Match result: Completed Matches read from Snapshots, plus cited results for Matches the source garbled or never published.",
+   "rows": 368,
+   "bytes": {
+    "csv": 86867,
+    "parquet": 14451
+   },
+   "columns": [
+    {
+     "name": "tournament",
+     "type": "VARCHAR",
+     "description": "The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+    },
+    {
+     "name": "match_id",
+     "type": "INTEGER",
+     "description": "The Match's ID on the source page. IDs are numbered per Tournament: key a Match on (tournament, match_id)."
+    },
+    {
+     "name": "match_date",
+     "type": "DATE",
+     "description": "The Match date (Manila time)."
+    },
+    {
+     "name": "team_a",
+     "type": "VARCHAR",
+     "description": "First Team as recorded (home on the source page, or the cited result's order)."
+    },
+    {
+     "name": "team_b",
+     "type": "VARCHAR",
+     "description": "Second Team."
+    },
+    {
+     "name": "sets_a",
+     "type": "BIGINT",
+     "description": "Sets won by team_a."
+    },
+    {
+     "name": "sets_b",
+     "type": "BIGINT",
+     "description": "Sets won by team_b."
+    },
+    {
+     "name": "set_scores",
+     "type": "INTEGER[][]",
+     "description": "Each set's points as [team_a, team_b], in order."
+    },
+    {
+     "name": "result_source",
+     "type": "VARCHAR",
+     "description": "snapshot (read from the source page) or curated (a cited result)."
+    },
+    {
+     "name": "evidence_url",
+     "type": "VARCHAR",
+     "description": "The page the result comes from: the source page, or the first citation."
+    },
+    {
+     "name": "winner_code",
+     "type": "VARCHAR",
+     "description": "The winning Team's code."
+    },
+    {
+     "name": "loser_code",
+     "type": "VARCHAR",
+     "description": "The losing Team's code."
+    },
+    {
+     "name": "stage",
+     "type": "VARCHAR",
+     "description": "elimination_round, seeding_playoff, semifinals or finals."
+    },
+    {
+     "name": "series_id",
+     "type": "VARCHAR",
+     "description": "The postseason Series this Match belongs to, e.g. SEED2 (Seeding Playoff), SF1, SL1 (stepladder) or F. Null in the Elimination Round."
+    },
+    {
+     "name": "stage_note",
+     "type": "VARCHAR",
+     "description": "A cited note on the Match's Stage, e.g. which seed a Seeding Playoff decided."
+    },
+    {
+     "name": "points_a",
+     "type": "BIGINT",
+     "description": "team_a's points over every set (sum of set_scores)."
+    },
+    {
+     "name": "points_b",
+     "type": "BIGINT",
+     "description": "team_b's points over every set."
+    }
+   ]
+  },
+  {
+   "name": "set_score",
+   "row": "One Set's points for one Team in a published Match.",
+   "about": "One Set of a published Match: both Teams' points.",
+   "rows": 1361,
+   "bytes": {
+    "csv": 176220,
+    "parquet": 19860
+   },
+   "columns": [
+    {
+     "name": "tournament",
+     "type": "VARCHAR",
+     "description": "The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+    },
+    {
+     "name": "match_id",
+     "type": "INTEGER",
+     "description": "The Match's ID on the source page. IDs are numbered per Tournament: key a Match on (tournament, match_id)."
+    },
+    {
+     "name": "set_number",
+     "type": "INTEGER",
+     "description": "The set, 1 to 5."
+    },
+    {
+     "name": "home_points",
+     "type": "INTEGER",
+     "description": "The home Team's points in the set."
+    },
+    {
+     "name": "away_points",
+     "type": "INTEGER",
+     "description": "The away Team's points in the set."
+    },
+    {
+     "name": "set_winner",
+     "type": "VARCHAR",
+     "description": "home or away."
+    },
+    {
+     "name": "snapshot_id",
+     "type": "VARCHAR",
+     "description": "The stored Snapshot (a dated copy of the source page) this row was read from."
+    }
+   ]
+  },
+  {
+   "name": "box_score_row",
+   "row": "One player row of a published Box Score, as printed (Successes/Attempts).",
+   "about": "Player rows from Box Scores that passed every check, in Completed Matches.",
+   "rows": 11523,
+   "bytes": {
+    "csv": 2901628,
+    "parquet": 239766
+   },
+   "columns": [
+    {
+     "name": "snapshot_id",
+     "type": "VARCHAR",
+     "description": "The stored Snapshot (a dated copy of the source page) this row was read from."
+    },
+    {
+     "name": "match_id",
+     "type": "INTEGER",
+     "description": "The Match's ID on the source page. IDs are numbered per Tournament: key a Match on (tournament, match_id)."
+    },
+    {
+     "name": "box_index",
+     "type": "INTEGER",
+     "description": "Which box score on the page the row is in (0 first)."
+    },
+    {
+     "name": "team_code",
+     "type": "VARCHAR",
+     "description": "The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+    },
+    {
+     "name": "team_name",
+     "type": "VARCHAR",
+     "description": "The Team's name as the box score prints it."
+    },
+    {
+     "name": "row_number",
+     "type": "INTEGER",
+     "description": "The row's position in its box score."
+    },
+    {
+     "name": "jersey_raw",
+     "type": "VARCHAR",
+     "description": "The jersey cell as printed."
+    },
+    {
+     "name": "name_raw",
+     "type": "VARCHAR",
+     "description": "The player name cell as printed."
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR",
+     "description": "The printed name, tidied (spacing only)."
+    },
+    {
+     "name": "attack_raw",
+     "type": "VARCHAR",
+     "description": "The Attack cell exactly as printed, \"successes / attempts\"."
+    },
+    {
+     "name": "attack_successes",
+     "type": "INTEGER",
+     "description": "Attack Successes (points won)."
+    },
+    {
+     "name": "attack_attempts",
+     "type": "INTEGER",
+     "description": "Attack Attempts."
+    },
+    {
+     "name": "block_raw",
+     "type": "VARCHAR",
+     "description": "The Block cell exactly as printed, \"successes / attempts\"."
+    },
+    {
+     "name": "block_successes",
+     "type": "INTEGER",
+     "description": "Block Successes (points won)."
+    },
+    {
+     "name": "block_attempts",
+     "type": "INTEGER",
+     "description": "Block Attempts."
+    },
+    {
+     "name": "serve_raw",
+     "type": "VARCHAR",
+     "description": "The Serve cell exactly as printed, \"successes / attempts\"."
+    },
+    {
+     "name": "serve_successes",
+     "type": "INTEGER",
+     "description": "Serve Successes (points won)."
+    },
+    {
+     "name": "serve_attempts",
+     "type": "INTEGER",
+     "description": "Serve Attempts."
+    },
+    {
+     "name": "dig_raw",
+     "type": "VARCHAR",
+     "description": "The Dig cell exactly as printed, \"successes / attempts\"."
+    },
+    {
+     "name": "dig_successes",
+     "type": "INTEGER",
+     "description": "Dig Successes (actions rated excellent)."
+    },
+    {
+     "name": "dig_attempts",
+     "type": "INTEGER",
+     "description": "Dig Attempts."
+    },
+    {
+     "name": "receive_raw",
+     "type": "VARCHAR",
+     "description": "The Reception cell exactly as printed, \"successes / attempts\"."
+    },
+    {
+     "name": "receive_successes",
+     "type": "INTEGER",
+     "description": "Reception Successes (actions rated excellent)."
+    },
+    {
+     "name": "receive_attempts",
+     "type": "INTEGER",
+     "description": "Reception Attempts."
+    },
+    {
+     "name": "set_raw",
+     "type": "VARCHAR",
+     "description": "The Set cell exactly as printed, \"successes / attempts\"."
+    },
+    {
+     "name": "set_successes",
+     "type": "INTEGER",
+     "description": "Set Successes (actions rated excellent)."
+    },
+    {
+     "name": "set_attempts",
+     "type": "INTEGER",
+     "description": "Set Attempts."
+    },
+    {
+     "name": "tournament",
+     "type": "VARCHAR",
+     "description": "The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+    },
+    {
+     "name": "side",
+     "type": "VARCHAR",
+     "description": "home or away, as the source page places the Team."
+    },
+    {
+     "name": "copies_printed",
+     "type": "BIGINT",
+     "description": "How many times this exact row appears in the box score. Repeats are counted once only where that makes the TEAM row exact."
+    }
+   ]
+  },
+  {
+   "name": "point_source",
+   "row": "One Team's points won in one Match with a published Box Score, by source.",
+   "about": "Point Source: one Team in one Match with a published Box Score. Points won (from the set scores) split into Attack, Block and Serve Successes and Other points, won without a recorded Attack, Block or Serve Success. The source records no errors, so Other points are never split further.",
+   "rows": 725,
+   "bytes": {
+    "csv": 49965,
+    "parquet": 8538
+   },
+   "columns": [
+    {
+     "name": "tournament",
+     "type": "VARCHAR",
+     "description": "The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+    },
+    {
+     "name": "season",
+     "type": "INTEGER",
+     "description": "The UAAP Season number, e.g. 88."
+    },
+    {
+     "name": "division",
+     "type": "VARCHAR",
+     "description": "Men or Women."
+    },
+    {
+     "name": "match_id",
+     "type": "INTEGER",
+     "description": "The Match's ID on the source page. IDs are numbered per Tournament: key a Match on (tournament, match_id)."
+    },
+    {
+     "name": "team_code",
+     "type": "VARCHAR",
+     "description": "The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+    },
+    {
+     "name": "side",
+     "type": "VARCHAR",
+     "description": "home or away, as the source page places the Team."
+    },
+    {
+     "name": "sets",
+     "type": "INTEGER",
+     "description": "Sets played in the Match."
+    },
+    {
+     "name": "points_won",
+     "type": "INTEGER",
+     "description": "The Team's points over every set, from the set scores."
+    },
+    {
+     "name": "attack",
+     "type": "INTEGER",
+     "description": "Attack Successes (kills) credited by the box score."
+    },
+    {
+     "name": "block",
+     "type": "INTEGER",
+     "description": "Block Successes (block points)."
+    },
+    {
+     "name": "serve",
+     "type": "INTEGER",
+     "description": "Serve Successes (aces)."
+    },
+    {
+     "name": "other",
+     "type": "INTEGER",
+     "description": "Other points: points_won - attack - block - serve. Won without a recorded Attack, Block or Serve Success; mostly opponent errors, which the source does not record."
+    }
+   ]
+  },
+  {
+   "name": "standings",
+   "row": "One Team's Elimination Round standing.",
+   "about": "One Team's Elimination Round standing, ranked by the UAAP rule cited for its Tournament, with why it is above a tied Team, how it advanced and finished, and the semifinal race while the Tournament is in progress. Every School has a row; one that has not played yet is 0-0.",
+   "rows": 48,
+   "bytes": {
+    "csv": 5972,
+    "parquet": 6672
+   },
+   "columns": [
+    {
+     "name": "tournament",
+     "type": "VARCHAR",
+     "description": "The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+    },
+    {
+     "name": "team_code",
+     "type": "VARCHAR",
+     "description": "The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+    },
+    {
+     "name": "played",
+     "type": "BIGINT",
+     "description": "Elimination Round Matches played."
+    },
+    {
+     "name": "wins",
+     "type": "BIGINT",
+     "description": "Elimination Round wins."
+    },
+    {
+     "name": "losses",
+     "type": "BIGINT",
+     "description": "Elimination Round losses."
+    },
+    {
+     "name": "match_points",
+     "type": "BIGINT",
+     "description": "3 for a 3-0 or 3-1 win, 2 for a 3-2 win, 1 for a 2-3 loss, 0 otherwise."
+    },
+    {
+     "name": "sets_won",
+     "type": "BIGINT",
+     "description": "Sets won."
+    },
+    {
+     "name": "sets_lost",
+     "type": "BIGINT",
+     "description": "Sets lost."
+    },
+    {
+     "name": "points_won",
+     "type": "BIGINT",
+     "description": "Points won. Null unless points_complete (some result has no set scores)."
+    },
+    {
+     "name": "points_lost",
+     "type": "BIGINT",
+     "description": "Points lost. Null unless points_complete."
+    },
+    {
+     "name": "points_complete",
+     "type": "BOOLEAN",
+     "description": "True when every result has set scores, so the points columns are complete."
+    },
+    {
+     "name": "sets_ratio",
+     "type": "DOUBLE",
+     "description": "sets_won / sets_lost, to 3 decimal places."
+    },
+    {
+     "name": "points_ratio",
+     "type": "DOUBLE",
+     "description": "points_won / points_lost, to 3 decimal places. Null unless points_complete (the ranking still compares the points of the results that have set scores)."
+    },
+    {
+     "name": "rank",
+     "type": "BIGINT",
+     "description": "Standing: wins, then a Seeding Playoff between tied Teams, match points, sets ratio, points ratio; team_code last, only so a tie that nothing breaks yet still sorts the same way every time."
+    },
+    {
+     "name": "seeding_playoff_wins",
+     "type": "BIGINT",
+     "description": "Seeding Playoff Matches won (one-off Matches after the Elimination Round that break a tie for a seed)."
+    },
+    {
+     "name": "ahead_of",
+     "type": "VARCHAR",
+     "description": "The Team ranked just below, when it has the same wins. Null when the next Team has fewer wins."
+    },
+    {
+     "name": "ahead_by",
+     "type": "VARCHAR",
+     "description": "The first ranking rule that puts this Team above ahead_of: seeding_playoff (more Seeding Playoff wins), match_points, sets_ratio or points_ratio. level when nothing separates them yet (only while a Tournament is in progress)."
+    },
+    {
+     "name": "ahead_by_match_id",
+     "type": "INTEGER",
+     "description": "The Seeding Playoff Match this Team won against ahead_of, when ahead_by is seeding_playoff and they met."
+    },
+    {
+     "name": "advanced",
+     "type": "BOOLEAN",
+     "description": "True when the cited postseason puts this Team in the Semifinals (in a Series or with a bye)."
+    },
+    {
+     "name": "advantage",
+     "type": "VARCHAR",
+     "description": "From the cited Series and byes: twice_to_beat (needs 1 win where its Final Four opponent needs 2), bye_to_finals (Stepladder: straight to the Finals) or enters_round_2 (Stepladder: plays only round 2). Null otherwise."
+    },
+    {
+     "name": "finished",
+     "type": "VARCHAR",
+     "description": "Once the Tournament has a Champion: champion, runner_up, third_place (only where cited), else the furthest postseason Stage played: stepladder_round_2, stepladder_round_1, semifinals or seeding_playoff; elimination_round when it did not advance. Null while the Tournament is in progress."
+    },
+    {
+     "name": "matches_left",
+     "type": "BIGINT",
+     "description": "While the Tournament is in progress: 2 x (Teams - 1) - played, the Elimination Round Matches not yet counted (a quarantined Match counts as not yet played). Null once there is a Champion."
+    },
+    {
+     "name": "last_5",
+     "type": "VARCHAR",
+     "description": "While the Tournament is in progress, the results of its latest 5 counted Elimination Round Matches, newest first, as W or L. Null once there is a Champion."
+    },
+    {
+     "name": "last_5_match_ids",
+     "type": "INTEGER[]",
+     "description": "The Matches behind last_5, in the same order (null for a result counted from a cited report with no Match ID)."
+    },
+    {
+     "name": "clinched",
+     "type": "VARCHAR",
+     "description": "While the Tournament is in progress: top_2 or semifinals (a top-4 place) when, even losing every remaining Match, at most 1 (top_2) or 3 (semifinals) other Teams can reach its wins (max wins = wins + matches_left). A possible tie never counts as clinched. Null otherwise."
+    },
+    {
+     "name": "eliminated",
+     "type": "BOOLEAN",
+     "description": "While the Tournament is in progress: true when, even winning every remaining Match, 4 other Teams already have more wins than it could reach (wins + matches_left). A possible tie never counts as eliminated. Null once there is a Champion."
+    }
+   ]
+  },
+  {
+   "name": "team",
+   "row": "One Team (a Program in one Tournament): record and finish.",
+   "about": "One row per Team (a Program in one Tournament), with its finish once the Tournament is Completed.",
+   "rows": 48,
+   "bytes": {
+    "csv": 3801,
+    "parquet": 3331
+   },
+   "columns": [
+    {
+     "name": "tournament",
+     "type": "VARCHAR",
+     "description": "The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+    },
+    {
+     "name": "season",
+     "type": "INTEGER",
+     "description": "The UAAP Season number, e.g. 88."
+    },
+    {
+     "name": "division",
+     "type": "VARCHAR",
+     "description": "Men or Women."
+    },
+    {
+     "name": "team_code",
+     "type": "VARCHAR",
+     "description": "The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+    },
+    {
+     "name": "rank",
+     "type": "BIGINT",
+     "description": "Elimination Round standing. Null for a Team with no Elimination Round result."
+    },
+    {
+     "name": "played",
+     "type": "BIGINT",
+     "description": "Elimination Round Matches played."
+    },
+    {
+     "name": "wins",
+     "type": "BIGINT",
+     "description": "Elimination Round wins."
+    },
+    {
+     "name": "losses",
+     "type": "BIGINT",
+     "description": "Elimination Round losses."
+    },
+    {
+     "name": "match_points",
+     "type": "BIGINT",
+     "description": "Elimination Round match points."
+    },
+    {
+     "name": "sets_won",
+     "type": "BIGINT",
+     "description": "Elimination Round sets won."
+    },
+    {
+     "name": "sets_lost",
+     "type": "BIGINT",
+     "description": "Elimination Round sets lost."
+    },
+    {
+     "name": "finish",
+     "type": "VARCHAR",
+     "description": "champion, finals, semifinals or elimination_round: the last Stage reached. Null until the Tournament has a Champion."
+    }
+   ]
+  },
+  {
+   "name": "series",
+   "row": "One Team in one postseason Series.",
+   "about": "One Team in one postseason Series: wins needed and won.",
+   "rows": 44,
+   "bytes": {
+    "csv": 2990,
+    "parquet": 1930
+   },
+   "columns": [
+    {
+     "name": "tournament",
+     "type": "VARCHAR",
+     "description": "The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+    },
+    {
+     "name": "series_id",
+     "type": "VARCHAR",
+     "description": "The postseason Series this Match belongs to, e.g. SEED2 (Seeding Playoff), SF1, SL1 (stepladder) or F. Null in the Elimination Round."
+    },
+    {
+     "name": "stage",
+     "type": "VARCHAR",
+     "description": "elimination_round, seeding_playoff, semifinals or finals."
+    },
+    {
+     "name": "team_code",
+     "type": "VARCHAR",
+     "description": "The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+    },
+    {
+     "name": "wins_needed",
+     "type": "INTEGER",
+     "description": "Wins this Team needs to take the Series (1, or 2 when it must win twice)."
+    },
+    {
+     "name": "wins",
+     "type": "BIGINT",
+     "description": "Series wins so far."
+    },
+    {
+     "name": "won_series",
+     "type": "BOOLEAN",
+     "description": "True once this Team has reached its wins_needed."
+    },
+    {
+     "name": "series_decided",
+     "type": "BOOLEAN",
+     "description": "True once either Team has reached its number."
+    }
+   ]
+  },
+  {
+   "name": "champion",
+   "row": "One Tournament's Champion.",
+   "about": "A Tournament's Champion: the winner of its Finals Series, once it has ended.",
+   "rows": 6,
+   "bytes": {
+    "csv": 288,
+    "parquet": 944
+   },
+   "columns": [
+    {
+     "name": "tournament",
+     "type": "VARCHAR",
+     "description": "The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+    },
+    {
+     "name": "champion_code",
+     "type": "VARCHAR",
+     "description": "The Champion's Team code."
+    },
+    {
+     "name": "wins",
+     "type": "BIGINT",
+     "description": "Finals wins."
+    },
+    {
+     "name": "wins_needed",
+     "type": "INTEGER",
+     "description": "Finals wins needed."
+    }
+   ]
+  },
+  {
+   "name": "final_placing",
+   "row": "One Tournament's Champion, Runner-up or cited Third Place.",
+   "about": "A Tournament's final placings: Champion (1) and Runner-up (2) from its ended Finals Series, and Third Place (3) only where a Curated Fact cites it.",
+   "rows": 16,
+   "bytes": {
+    "csv": 1957,
+    "parquet": 3376
+   },
+   "columns": [
+    {
+     "name": "tournament",
+     "type": "VARCHAR",
+     "description": "The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+    },
+    {
+     "name": "place",
+     "type": "INTEGER",
+     "description": "1 for the Champion, 2 for the Runner-up, 3 for a cited Third Place."
+    },
+    {
+     "name": "team_code",
+     "type": "VARCHAR",
+     "description": "The placed Team's code."
+    },
+    {
+     "name": "basis",
+     "type": "VARCHAR",
+     "description": "finals: worked out from the ended Finals Series; cited: recorded from the citations (never worked out, since there is no third-place Match)."
+    },
+    {
+     "name": "citations",
+     "type": "STRUCT(url VARCHAR, checked VARCHAR, supports VARCHAR)[]",
+     "description": "The sources for a cited Third Place (URL, date checked, what each shows); empty for places from the Finals."
+    }
+   ]
+  },
+  {
+   "name": "appearance",
+   "row": "One Roster Entry in one Match with a recorded action.",
+   "about": "Box Score rows with at least one recorded action, from published Box Scores.",
+   "rows": 8147,
+   "bytes": {
+    "csv": 1989716,
+    "parquet": 129631
+   },
+   "columns": [
+    {
+     "name": "tournament",
+     "type": "VARCHAR",
+     "description": "The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+    },
+    {
+     "name": "season",
+     "type": "INTEGER",
+     "description": "The UAAP Season number, e.g. 88."
+    },
+    {
+     "name": "division",
+     "type": "VARCHAR",
+     "description": "Men or Women."
+    },
+    {
+     "name": "match_id",
+     "type": "INTEGER",
+     "description": "The Match's ID on the source page. IDs are numbered per Tournament: key a Match on (tournament, match_id)."
+    },
+    {
+     "name": "match_date",
+     "type": "DATE",
+     "description": "The Match date (Manila time)."
+    },
+    {
+     "name": "stage",
+     "type": "VARCHAR",
+     "description": "elimination_round, seeding_playoff, semifinals or finals."
+    },
+    {
+     "name": "team_code",
+     "type": "VARCHAR",
+     "description": "The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+    },
+    {
+     "name": "jersey",
+     "type": "INTEGER",
+     "description": "The jersey number."
+    },
+    {
+     "name": "roster_entry_id",
+     "type": "VARCHAR",
+     "description": "The Roster Entry: tournament / team_code / jersey."
+    },
+    {
+     "name": "printed_name",
+     "type": "VARCHAR",
+     "description": "The name printed on this row."
+    },
+    {
+     "name": "attack_successes",
+     "type": "INTEGER",
+     "description": "Attack Successes (points won)."
+    },
+    {
+     "name": "attack_attempts",
+     "type": "INTEGER",
+     "description": "Attack Attempts."
+    },
+    {
+     "name": "block_successes",
+     "type": "INTEGER",
+     "description": "Block Successes (points won)."
+    },
+    {
+     "name": "block_attempts",
+     "type": "INTEGER",
+     "description": "Block Attempts."
+    },
+    {
+     "name": "serve_successes",
+     "type": "INTEGER",
+     "description": "Serve Successes (points won)."
+    },
+    {
+     "name": "serve_attempts",
+     "type": "INTEGER",
+     "description": "Serve Attempts."
+    },
+    {
+     "name": "dig_successes",
+     "type": "INTEGER",
+     "description": "Dig Successes (actions rated excellent)."
+    },
+    {
+     "name": "dig_attempts",
+     "type": "INTEGER",
+     "description": "Dig Attempts."
+    },
+    {
+     "name": "receive_successes",
+     "type": "INTEGER",
+     "description": "Reception Successes (actions rated excellent)."
+    },
+    {
+     "name": "receive_attempts",
+     "type": "INTEGER",
+     "description": "Reception Attempts."
+    },
+    {
+     "name": "set_successes",
+     "type": "INTEGER",
+     "description": "Set Successes (actions rated excellent)."
+    },
+    {
+     "name": "set_attempts",
+     "type": "INTEGER",
+     "description": "Set Attempts."
+    },
+    {
+     "name": "points",
+     "type": "INTEGER",
+     "description": "Attack + Block + Serve Successes in this Match."
+    },
+    {
+     "name": "team_sets",
+     "type": "BIGINT",
+     "description": "Sets played in this Match."
+    },
+    {
+     "name": "snapshot_id",
+     "type": "VARCHAR",
+     "description": "The stored Snapshot (a dated copy of the source page) this row was read from."
+    }
+   ]
+  },
+  {
+   "name": "roster_entry",
+   "row": "One player for one Team in one Tournament, by jersey.",
+   "about": "One Team + jersey with at least one Appearance: a Roster Entry, not a Person.",
+   "rows": 686,
+   "bytes": {
+    "csv": 142821,
+    "parquet": 31754
+   },
+   "columns": [
+    {
+     "name": "roster_entry_id",
+     "type": "VARCHAR",
+     "description": "The Roster Entry: tournament / team_code / jersey."
+    },
+    {
+     "name": "tournament",
+     "type": "VARCHAR",
+     "description": "The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+    },
+    {
+     "name": "season",
+     "type": "INTEGER",
+     "description": "The UAAP Season number, e.g. 88."
+    },
+    {
+     "name": "division",
+     "type": "VARCHAR",
+     "description": "Men or Women."
+    },
+    {
+     "name": "team_code",
+     "type": "VARCHAR",
+     "description": "The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+    },
+    {
+     "name": "jersey",
+     "type": "INTEGER",
+     "description": "The jersey number."
+    },
+    {
+     "name": "appearances",
+     "type": "BIGINT",
+     "description": "Appearances in every Stage."
+    },
+    {
+     "name": "elimination_appearances",
+     "type": "BIGINT",
+     "description": "Appearances in the Elimination Round."
+    },
+    {
+     "name": "display_name",
+     "type": "VARCHAR",
+     "description": "The Roster Entry's name: the spelling a cited name ruling picks if there is one, else the fullest form the source printed of the name it printed most often for its jersey, ignoring Suspect Names. A fuller form has the same surname and keeps every given name, as a word, the start of one or initials. Always a name the source printed. Null if every printed name is suspect."
+    },
+    {
+     "name": "names_printed",
+     "type": "STRUCT(\"name\" VARCHAR, \"rows\" BIGINT, suspect BOOLEAN)[]",
+     "description": "Every name printed for this jersey: name, rows printed, and whether it is a Suspect Name."
+    },
+    {
+     "name": "name_citations",
+     "type": "STRUCT(url VARCHAR, checked VARCHAR, supports VARCHAR)[]",
+     "description": "The citations of the name ruling that picked display_name (url, date checked, what it supports); null when no ruling applies."
+    },
+    {
+     "name": "position",
+     "type": "VARCHAR",
+     "description": "The position a cited Team line-up lists for this Team and jersey: OH (Outside Hitter), OP (Opposite), MB (Middle Blocker), S (Setter) or L (Libero); two joined by / when it lists two. Null when the line-up gives none of these codes. Not from the source, which prints no positions. Null when no line-up is cited."
+    },
+    {
+     "name": "is_captain",
+     "type": "BOOLEAN",
+     "description": "True when a cited Team line-up marks this Team and jersey as captain."
+    },
+    {
+     "name": "position_citations",
+     "type": "STRUCT(url VARCHAR, checked VARCHAR, supports VARCHAR)[]",
+     "description": "The citations of the Team line-up that gave position and is_captain (url, date checked, what it supports); null when none is cited."
+    }
+   ]
+  },
+  {
+   "name": "player_tournament",
+   "row": "One Roster Entry's totals over one scope.",
+   "about": "Totals per Roster Entry and scope, with Box Score Coverage.",
+   "rows": 1372,
+   "bytes": {
+    "csv": 234269,
+    "parquet": 54509
+   },
+   "columns": [
+    {
+     "name": "scope",
+     "type": "VARCHAR",
+     "description": "elimination_round (Elimination Round Matches only) or tournament (every Stage)."
+    },
+    {
+     "name": "tournament",
+     "type": "VARCHAR",
+     "description": "The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+    },
+    {
+     "name": "season",
+     "type": "INTEGER",
+     "description": "The UAAP Season number, e.g. 88."
+    },
+    {
+     "name": "division",
+     "type": "VARCHAR",
+     "description": "Men or Women."
+    },
+    {
+     "name": "team_code",
+     "type": "VARCHAR",
+     "description": "The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+    },
+    {
+     "name": "roster_entry_id",
+     "type": "VARCHAR",
+     "description": "The Roster Entry: tournament / team_code / jersey."
+    },
+    {
+     "name": "jersey",
+     "type": "INTEGER",
+     "description": "The jersey number."
+    },
+    {
+     "name": "display_name",
+     "type": "VARCHAR",
+     "description": "The Roster Entry's name: the spelling a cited name ruling picks if there is one, else the fullest form the source printed of the name it printed most often for its jersey, ignoring Suspect Names. A fuller form has the same surname and keeps every given name, as a word, the start of one or initials. Always a name the source printed. Null if every printed name is suspect."
+    },
+    {
+     "name": "team_matches",
+     "type": "BIGINT",
+     "description": "The Team's counted Matches within the scope, with or without a box score."
+    },
+    {
+     "name": "team_box_scores",
+     "type": "BIGINT",
+     "description": "The Team's Matches with a published box score within the scope. A total covers only these (Box Score Coverage)."
+    },
+    {
+     "name": "appearances",
+     "type": "BIGINT",
+     "description": "Matches in which the Roster Entry made an Appearance (a box score row with at least one recorded action), within the scope."
+    },
+    {
+     "name": "team_sets",
+     "type": "BIGINT",
+     "description": "Sets the Team played in the Matches where the Roster Entry made an Appearance: the Per Team Set denominator."
+    },
+    {
+     "name": "points",
+     "type": "BIGINT",
+     "description": "Attack + Block + Serve Successes (kills, block points and aces)."
+    },
+    {
+     "name": "attack_successes",
+     "type": "BIGINT",
+     "description": "Attack Successes (points won)."
+    },
+    {
+     "name": "attack_attempts",
+     "type": "BIGINT",
+     "description": "Attack Attempts."
+    },
+    {
+     "name": "block_successes",
+     "type": "BIGINT",
+     "description": "Block Successes (points won)."
+    },
+    {
+     "name": "block_attempts",
+     "type": "BIGINT",
+     "description": "Block Attempts."
+    },
+    {
+     "name": "serve_successes",
+     "type": "BIGINT",
+     "description": "Serve Successes (points won)."
+    },
+    {
+     "name": "serve_attempts",
+     "type": "BIGINT",
+     "description": "Serve Attempts."
+    },
+    {
+     "name": "dig_successes",
+     "type": "BIGINT",
+     "description": "Dig Successes (actions rated excellent)."
+    },
+    {
+     "name": "dig_attempts",
+     "type": "BIGINT",
+     "description": "Dig Attempts."
+    },
+    {
+     "name": "receive_successes",
+     "type": "BIGINT",
+     "description": "Reception Successes (actions rated excellent)."
+    },
+    {
+     "name": "receive_attempts",
+     "type": "BIGINT",
+     "description": "Reception Attempts."
+    },
+    {
+     "name": "set_successes",
+     "type": "BIGINT",
+     "description": "Set Successes (actions rated excellent)."
+    },
+    {
+     "name": "set_attempts",
+     "type": "BIGINT",
+     "description": "Set Attempts."
+    },
+    {
+     "name": "qualified_appearances",
+     "type": "BOOLEAN",
+     "description": "True when appearances is at least half of team_matches (the first half of Qualified)."
+    }
+   ]
+  },
+  {
+   "name": "leader",
+   "row": "One Roster Entry's rank in one category, kind and scope.",
+   "about": "Totals ranked for everyone; rates ranked only when Qualified.",
+   "rows": 27440,
+   "bytes": {
+    "csv": 4414475,
+    "parquet": 117839
+   },
+   "columns": [
+    {
+     "name": "scope",
+     "type": "VARCHAR",
+     "description": "elimination_round (Elimination Round Matches only) or tournament (every Stage)."
+    },
+    {
+     "name": "tournament",
+     "type": "VARCHAR",
+     "description": "The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+    },
+    {
+     "name": "season",
+     "type": "INTEGER",
+     "description": "The UAAP Season number, e.g. 88."
+    },
+    {
+     "name": "division",
+     "type": "VARCHAR",
+     "description": "Men or Women."
+    },
+    {
+     "name": "team_code",
+     "type": "VARCHAR",
+     "description": "The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+    },
+    {
+     "name": "roster_entry_id",
+     "type": "VARCHAR",
+     "description": "The Roster Entry: tournament / team_code / jersey."
+    },
+    {
+     "name": "jersey",
+     "type": "INTEGER",
+     "description": "The jersey number."
+    },
+    {
+     "name": "display_name",
+     "type": "VARCHAR",
+     "description": "The Roster Entry's name: the spelling a cited name ruling picks if there is one, else the fullest form the source printed of the name it printed most often for its jersey, ignoring Suspect Names. A fuller form has the same surname and keeps every given name, as a word, the start of one or initials. Always a name the source printed. Null if every printed name is suspect."
+    },
+    {
+     "name": "appearances",
+     "type": "BIGINT",
+     "description": "Matches in which the Roster Entry made an Appearance (a box score row with at least one recorded action), within the scope."
+    },
+    {
+     "name": "team_sets",
+     "type": "BIGINT",
+     "description": "Sets the Team played in the Matches where the Roster Entry made an Appearance: the Per Team Set denominator."
+    },
+    {
+     "name": "team_matches",
+     "type": "BIGINT",
+     "description": "The Team's counted Matches within the scope, with or without a box score."
+    },
+    {
+     "name": "team_box_scores",
+     "type": "BIGINT",
+     "description": "The Team's Matches with a published box score within the scope. A total covers only these (Box Score Coverage)."
+    },
+    {
+     "name": "attempts",
+     "type": "BIGINT",
+     "description": "The Skill's Attempts over the same Appearances: the denominator of Success % (value / attempts x 100 for a total). Null for points, which have no Attempts."
+    },
+    {
+     "name": "category",
+     "type": "VARCHAR",
+     "description": "points, or a Skill: attack, block, serve, dig, receive, set."
+    },
+    {
+     "name": "kind",
+     "type": "VARCHAR",
+     "description": "total, success_pct (Successes / Attempts x 100) or per_team_set (total / team_sets)."
+    },
+    {
+     "name": "value",
+     "type": "DOUBLE",
+     "description": "The total or rate."
+    },
+    {
+     "name": "qualified",
+     "type": "BOOLEAN",
+     "description": "Ranked on this rate: appearances in at least half the Team's Matches and, for success_pct, at least 2 Attempts per Team Set. Totals are always qualified."
+    },
+    {
+     "name": "rank",
+     "type": "BIGINT",
+     "description": "Rank among the qualified, ties sharing a rank. Null when not qualified."
+    }
+   ]
+  },
+  {
+   "name": "career_leader",
+   "row": "All-time Elimination Round total by confirmed Person or Roster Entry.",
+   "about": "All-time Elimination Round totals per Division, by confirmed Person or by Roster Entry.",
+   "rows": 2786,
+   "bytes": {
+    "csv": 308008,
+    "parquet": 37405
+   },
+   "columns": [
+    {
+     "name": "division",
+     "type": "VARCHAR",
+     "description": "Men or Women."
+    },
+    {
+     "name": "person",
+     "type": "VARCHAR",
+     "description": "The Person (where a person's review confirmed the link) or else the Roster Entry the row totals."
+    },
+    {
+     "name": "person_name",
+     "type": "VARCHAR",
+     "description": "The Person's or Roster Entry's name."
+    },
+    {
+     "name": "is_linked",
+     "type": "BOOLEAN",
+     "description": "True when the row adds up Roster Entries confirmed as one Person."
+    },
+    {
+     "name": "roster_entries",
+     "type": "BIGINT",
+     "description": "Roster Entries in the row."
+    },
+    {
+     "name": "roster_entry_id",
+     "type": "VARCHAR",
+     "description": "One of the row's Roster Entries."
+    },
+    {
+     "name": "first_season",
+     "type": "INTEGER",
+     "description": "First Season in the row."
+    },
+    {
+     "name": "last_season",
+     "type": "INTEGER",
+     "description": "Last Season in the row."
+    },
+    {
+     "name": "team_codes",
+     "type": "VARCHAR",
+     "description": "The Teams' codes, joined with commas."
+    },
+    {
+     "name": "appearances",
+     "type": "BIGINT",
+     "description": "Matches in which the Roster Entry made an Appearance (a box score row with at least one recorded action), within the scope."
+    },
+    {
+     "name": "team_matches",
+     "type": "BIGINT",
+     "description": "The Team's counted Matches within the scope, with or without a box score."
+    },
+    {
+     "name": "team_box_scores",
+     "type": "BIGINT",
+     "description": "The Team's Matches with a published box score within the scope. A total covers only these (Box Score Coverage)."
+    },
+    {
+     "name": "category",
+     "type": "VARCHAR",
+     "description": "points, or a Skill."
+    },
+    {
+     "name": "value",
+     "type": "BIGINT",
+     "description": "Elimination Round total."
+    },
+    {
+     "name": "attempts",
+     "type": "BIGINT",
+     "description": "The Skill's Elimination Round Attempts over the same Roster Entries: Success % is value / attempts x 100. Null for points, which have no Attempts."
+    },
+    {
+     "name": "rank",
+     "type": "BIGINT",
+     "description": "Rank in the Division and category, ties sharing a rank."
+    }
+   ]
+  },
+  {
+   "name": "match_record",
+   "row": "A single-Match high (top 10 per Division and per Program).",
+   "about": "Single-Match highs, top 10 per Division and per Program.",
+   "rows": 1618,
+   "bytes": {
+    "csv": 371446,
+    "parquet": 58789
+   },
+   "columns": [
+    {
+     "name": "category",
+     "type": "VARCHAR",
+     "description": "points, or a Skill."
+    },
+    {
+     "name": "value",
+     "type": "INTEGER",
+     "description": "The total in that one Match."
+    },
+    {
+     "name": "attempts",
+     "type": "BIGINT",
+     "description": "The Skill's Attempts in that one Match: Success % is value / attempts x 100. Null for points, which have no Attempts."
+    },
+    {
+     "name": "division",
+     "type": "VARCHAR",
+     "description": "Men or Women."
+    },
+    {
+     "name": "season",
+     "type": "INTEGER",
+     "description": "The UAAP Season number, e.g. 88."
+    },
+    {
+     "name": "tournament",
+     "type": "VARCHAR",
+     "description": "The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+    },
+    {
+     "name": "match_id",
+     "type": "INTEGER",
+     "description": "The Match's ID on the source page. IDs are numbered per Tournament: key a Match on (tournament, match_id)."
+    },
+    {
+     "name": "match_date",
+     "type": "DATE",
+     "description": "The Match date (Manila time)."
+    },
+    {
+     "name": "stage",
+     "type": "VARCHAR",
+     "description": "elimination_round, seeding_playoff, semifinals or finals."
+    },
+    {
+     "name": "team_code",
+     "type": "VARCHAR",
+     "description": "The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+    },
+    {
+     "name": "roster_entry_id",
+     "type": "VARCHAR",
+     "description": "The Roster Entry: tournament / team_code / jersey."
+    },
+    {
+     "name": "display_name",
+     "type": "VARCHAR",
+     "description": "The Roster Entry's name: the spelling a cited name ruling picks if there is one, else the fullest form the source printed of the name it printed most often for its jersey, ignoring Suspect Names. A fuller form has the same surname and keeps every given name, as a word, the start of one or initials. Always a name the source printed. Null if every printed name is suspect."
+    },
+    {
+     "name": "snapshot_id",
+     "type": "VARCHAR",
+     "description": "The stored Snapshot (a dated copy of the source page) this row was read from."
+    },
+    {
+     "name": "rank_in_division",
+     "type": "BIGINT",
+     "description": "Rank among every Appearance in the Division, all Seasons on record."
+    },
+    {
+     "name": "rank_in_program",
+     "type": "BIGINT",
+     "description": "Rank within the Program (the School in the Division)."
+    }
+   ]
+  },
+  {
+   "name": "head_to_head",
+   "row": "One Program's record against one opponent.",
+   "about": "One Program's record against one opponent, over every counted result on record.",
+   "rows": 112,
+   "bytes": {
+    "csv": 4367,
+    "parquet": 3006
+   },
+   "columns": [
+    {
+     "name": "division",
+     "type": "VARCHAR",
+     "description": "Men or Women."
+    },
+    {
+     "name": "program",
+     "type": "VARCHAR",
+     "description": "The Program's School code (with division)."
+    },
+    {
+     "name": "opponent",
+     "type": "VARCHAR",
+     "description": "The opponent's School code."
+    },
+    {
+     "name": "matches",
+     "type": "BIGINT",
+     "description": "Meetings."
+    },
+    {
+     "name": "wins",
+     "type": "BIGINT",
+     "description": "Wins by program."
+    },
+    {
+     "name": "losses",
+     "type": "BIGINT",
+     "description": "Losses by program."
+    },
+    {
+     "name": "postseason_wins",
+     "type": "BIGINT",
+     "description": "Wins outside the Elimination Round."
+    },
+    {
+     "name": "postseason_losses",
+     "type": "BIGINT",
+     "description": "Losses outside the Elimination Round."
+    },
+    {
+     "name": "last_meeting",
+     "type": "DATE",
+     "description": "Date of the latest meeting."
+    },
+    {
+     "name": "last_winner",
+     "type": "VARCHAR",
+     "description": "Winner of the latest meeting."
+    }
+   ]
+  },
+  {
+   "name": "reported_race",
+   "row": "One figure in a cited news report of an award race (SP or RP), as printed.",
+   "about": "Reported Races: the league's Statistical Points or Ranking Points exactly as a cited news report prints them. Never computed by this project (ADR 0024).",
+   "rows": 46,
+   "bytes": {
+    "csv": 20595,
+    "parquet": 11112
+   },
+   "columns": [
+    {
+     "name": "tournament",
+     "type": "VARCHAR",
+     "description": "The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+    },
+    {
+     "name": "award",
+     "type": "VARCHAR",
+     "description": "The award the race is for: Most Valuable Player, Rookie of the Year, Best Outside Spiker, Best Opposite Spiker, Best Middle Blocker, Best Setter or Best Libero."
+    },
+    {
+     "name": "stage",
+     "type": "VARCHAR",
+     "description": "When the report was written: after_round_1, after_elimination_round, or final (the awards)."
+    },
+    {
+     "name": "place",
+     "type": "INTEGER",
+     "description": "The row's order in the report, from 1. The report's order, not a rank this project computed."
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR",
+     "description": "The name as the report prints it."
+    },
+    {
+     "name": "team_code",
+     "type": "VARCHAR",
+     "description": "The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+    },
+    {
+     "name": "jersey",
+     "type": "INTEGER",
+     "description": "The jersey a person entered after checking the Team's roster. Null when no jersey is sure; names are never matched."
+    },
+    {
+     "name": "roster_entry_id",
+     "type": "VARCHAR",
+     "description": "The Roster Entry: tournament / team_code / jersey. Null when no jersey was entered."
+    },
+    {
+     "name": "value",
+     "type": "VARCHAR",
+     "description": "The figure exactly as the report prints it, as text so every printed decimal is kept."
+    },
+    {
+     "name": "unit",
+     "type": "VARCHAR",
+     "description": "The unit as the report prints it: SP (Statistical Points), RP (Ranking Points) or positional points. Null when the report prints the number alone."
+    },
+    {
+     "name": "citations",
+     "type": "STRUCT(url VARCHAR, checked VARCHAR, supports VARCHAR)[]",
+     "description": "The cited report: url, the date it was checked, and the sentence that prints the figure, with outlet and date."
+    },
+    {
+     "name": "other_reports",
+     "type": "STRUCT(url VARCHAR, checked VARCHAR, supports VARCHAR)[]",
+     "description": "Other reports that print a different figure for the same player: url, date checked, and their sentence. Shown, never used."
+    }
+   ]
+  },
+  {
+   "name": "media_check",
+   "row": "Our total against a cited media total; differences shown, never applied.",
+   "about": "Our totals against cited media totals; differences shown, never applied.",
+   "rows": 8,
+   "bytes": {
+    "csv": 5751,
+    "parquet": 5439
+   },
+   "columns": [
+    {
+     "name": "tournament",
+     "type": "VARCHAR",
+     "description": "The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+    },
+    {
+     "name": "scope",
+     "type": "VARCHAR",
+     "description": "elimination_round (Elimination Round Matches only) or tournament (every Stage)."
+    },
+    {
+     "name": "team_code",
+     "type": "VARCHAR",
+     "description": "The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+    },
+    {
+     "name": "jersey",
+     "type": "INTEGER",
+     "description": "The jersey number."
+    },
+    {
+     "name": "roster_entry_id",
+     "type": "VARCHAR",
+     "description": "The Roster Entry: tournament / team_code / jersey."
+    },
+    {
+     "name": "media_name",
+     "type": "VARCHAR",
+     "description": "The name as the media report prints it."
+    },
+    {
+     "name": "display_name",
+     "type": "VARCHAR",
+     "description": "The Roster Entry's name: the spelling a cited name ruling picks if there is one, else the fullest form the source printed of the name it printed most often for its jersey, ignoring Suspect Names. A fuller form has the same surname and keeps every given name, as a word, the start of one or initials. Always a name the source printed. Null if every printed name is suspect."
+    },
+    {
+     "name": "measure",
+     "type": "VARCHAR",
+     "description": "What is compared: points, or a Skill's Successes."
+    },
+    {
+     "name": "media_value",
+     "type": "INTEGER",
+     "description": "The cited media total."
+    },
+    {
+     "name": "our_value",
+     "type": "BIGINT",
+     "description": "Our Elimination Round total from Livestats box scores."
+    },
+    {
+     "name": "difference",
+     "type": "BIGINT",
+     "description": "our_value - media_value."
+    },
+    {
+     "name": "appearances",
+     "type": "BIGINT",
+     "description": "Matches in which the Roster Entry made an Appearance (a box score row with at least one recorded action), within the scope."
+    },
+    {
+     "name": "team_box_scores",
+     "type": "BIGINT",
+     "description": "The Team's Matches with a published box score within the scope. A total covers only these (Box Score Coverage)."
+    },
+    {
+     "name": "team_matches",
+     "type": "BIGINT",
+     "description": "The Team's counted Matches within the scope, with or without a box score."
+    },
+    {
+     "name": "finding",
+     "type": "VARCHAR",
+     "description": "agrees, our total is missing Box Scores, or the sources disagree."
+    },
+    {
+     "name": "citations",
+     "type": "STRUCT(url VARCHAR, checked VARCHAR, supports VARCHAR)[]",
+     "description": "The cited sources: url, the date it was checked, and what it supports."
+    }
+   ]
+  },
+  {
+   "name": "data_issue",
+   "row": "One Quarantined or warned item, with its Snapshot and source page.",
+   "about": "Every Quarantined or warned item, traceable to its Snapshot and source page.",
+   "rows": 7,
+   "bytes": {
+    "csv": 2606,
+    "parquet": 4129
+   },
+   "columns": [
+    {
+     "name": "issue_id",
+     "type": "VARCHAR",
+     "description": "A stable ID: a hash of tournament, match, team, jersey and check."
+    },
+    {
+     "name": "severity",
+     "type": "VARCHAR",
+     "description": "quarantine_match, quarantine_box_score or warn."
+    },
+    {
+     "name": "check_name",
+     "type": "VARCHAR",
+     "description": "The check that failed, e.g. team_row_mismatch or source_still_live."
+    },
+    {
+     "name": "tournament",
+     "type": "VARCHAR",
+     "description": "The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+    },
+    {
+     "name": "season",
+     "type": "INTEGER",
+     "description": "The UAAP Season number, e.g. 88."
+    },
+    {
+     "name": "division",
+     "type": "VARCHAR",
+     "description": "Men or Women."
+    },
+    {
+     "name": "match_id",
+     "type": "INTEGER",
+     "description": "The Match's ID on the source page. IDs are numbered per Tournament: key a Match on (tournament, match_id)."
+    },
+    {
+     "name": "team_code",
+     "type": "VARCHAR",
+     "description": "The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+    },
+    {
+     "name": "jersey",
+     "type": "INTEGER",
+     "description": "The jersey number."
+    },
+    {
+     "name": "detail",
+     "type": "VARCHAR",
+     "description": "What the check found, in words."
+    },
+    {
+     "name": "snapshot_id",
+     "type": "VARCHAR",
+     "description": "The stored Snapshot (a dated copy of the source page) this row was read from."
+    },
+    {
+     "name": "source_url",
+     "type": "VARCHAR",
+     "description": "The source page the Snapshot copies."
+    },
+    {
+     "name": "snapshot_fetched_at",
+     "type": "TIMESTAMP WITH TIME ZONE",
+     "description": "When the Snapshot was fetched."
+    }
+   ]
+  },
+  {
+   "name": "correction",
+   "row": "One fact that changed between two Snapshots of the same Match page.",
+   "about": "Every recorded fact that changed between a Match page's Snapshot and the one before it.",
+   "rows": 0,
+   "bytes": {
+    "csv": 135,
+    "parquet": 359
+   },
+   "columns": [
+    {
+     "name": "tournament",
+     "type": "VARCHAR",
+     "description": "The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+    },
+    {
+     "name": "match_id",
+     "type": "INTEGER",
+     "description": "The Match's ID on the source page. IDs are numbered per Tournament: key a Match on (tournament, match_id)."
+    },
+    {
+     "name": "older_snapshot_id",
+     "type": "VARCHAR",
+     "description": "The earlier Snapshot of the page."
+    },
+    {
+     "name": "older_fetched_at",
+     "type": "TIMESTAMP WITH TIME ZONE",
+     "description": "When the earlier Snapshot was fetched."
+    },
+    {
+     "name": "newer_snapshot_id",
+     "type": "VARCHAR",
+     "description": "The later Snapshot, which the archive uses."
+    },
+    {
+     "name": "newer_fetched_at",
+     "type": "TIMESTAMP WITH TIME ZONE",
+     "description": "When the later Snapshot was fetched."
+    },
+    {
+     "name": "source_url",
+     "type": "VARCHAR",
+     "description": "The source page the Snapshot copies."
+    },
+    {
+     "name": "fact",
+     "type": "VARCHAR",
+     "description": "status, competition, scheduled, sets_won, set_score or box_score."
+    },
+    {
+     "name": "fact_key",
+     "type": "VARCHAR",
+     "description": "Which one, e.g. NUI set 3 or ADU #1 Nitura attack. Empty for page-wide facts."
+    },
+    {
+     "name": "old_value",
+     "type": "VARCHAR",
+     "description": "The value as printed in the earlier Snapshot."
+    },
+    {
+     "name": "new_value",
+     "type": "VARCHAR",
+     "description": "The value as printed in the later Snapshot."
+    }
+   ]
+  },
+  {
+   "name": "official_sheet_check",
+   "row": "One Skill of a Team's Official Stat Sheet beside our TEAM row.",
+   "about": "Official Stat Sheet team totals beside our TEAM row; differences are Warns, never applied.",
+   "rows": 0,
+   "bytes": {
+    "csv": 155,
+    "parquet": 470
+   },
+   "columns": [
+    {
+     "name": "tournament",
+     "type": "VARCHAR",
+     "description": "The Tournament's slug on the source (its Livestats URL path), e.g. uaap-volleyball-season-88-women-s."
+    },
+    {
+     "name": "match_id",
+     "type": "INTEGER",
+     "description": "The Match's ID on the source page. IDs are numbered per Tournament: key a Match on (tournament, match_id)."
+    },
+    {
+     "name": "team_code",
+     "type": "VARCHAR",
+     "description": "The School's code as the source prints it, e.g. UST or NUI. With the tournament it names a Team."
+    },
+    {
+     "name": "skill",
+     "type": "VARCHAR",
+     "description": "attack, block, serve, dig, receive or set."
+    },
+    {
+     "name": "sheet_successes",
+     "type": "INTEGER",
+     "description": "Successes on the Official Stat Sheet, typed by a person from the stored copy."
+    },
+    {
+     "name": "sheet_attempts",
+     "type": "INTEGER",
+     "description": "Attempts on the Official Stat Sheet."
+    },
+    {
+     "name": "our_successes",
+     "type": "INTEGER",
+     "description": "Successes on our TEAM row (newest Snapshot)."
+    },
+    {
+     "name": "our_attempts",
+     "type": "INTEGER",
+     "description": "Attempts on our TEAM row."
+    },
+    {
+     "name": "snapshot_id",
+     "type": "VARCHAR",
+     "description": "The stored Snapshot (a dated copy of the source page) this row was read from."
+    },
+    {
+     "name": "agrees",
+     "type": "BOOLEAN",
+     "description": "True when both match. Null when we have no TEAM row."
+    },
+    {
+     "name": "sha256",
+     "type": "VARCHAR",
+     "description": "The stored sheet copy's SHA-256."
+    },
+    {
+     "name": "sheet_url",
+     "type": "VARCHAR",
+     "description": "The public post the sheet was saved from."
+    },
+    {
+     "name": "sheet_captured",
+     "type": "DATE",
+     "description": "When the copy was saved."
+    },
+    {
+     "name": "citations",
+     "type": "STRUCT(url VARCHAR, checked VARCHAR, supports VARCHAR)[]",
+     "description": "The cited sources: url, the date it was checked, and what it supports."
+    }
+   ]
+  }
+ ]
+}
